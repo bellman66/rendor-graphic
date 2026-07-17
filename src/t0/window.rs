@@ -1,8 +1,10 @@
+use std::error::Error;
 use windows::core::w;
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::Graphics::Gdi::{GetDC, ReleaseDC, StretchDIBits, ValidateRect, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HDC, SRCCOPY};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::WindowsAndMessaging::{CreateWindowExW, DefWindowProcW, DispatchMessageW, LoadCursorW, PeekMessageW, PostQuitMessage, RegisterClassW, TranslateMessage, CW_USEDEFAULT, IDC_ARROW, MSG, PM_REMOVE, WINDOW_EX_STYLE, WM_DESTROY, WM_PAINT, WM_QUIT, WNDCLASSW, WS_OVERLAPPEDWINDOW, WS_VISIBLE};
+use crate::common::application_runner::ApplicationRunner;
 
 const W: i32 = 800;
 const H: i32 = 600;
@@ -10,6 +12,12 @@ const W_U32: u32 = W as u32;
 const H_U32: u32 = H as u32;
 
 pub struct WindowOpener {}
+
+impl ApplicationRunner for WindowOpener {
+    fn run() -> Result<(), Box<dyn Error>> {
+        Self::new().process()
+    }
+}
 
 impl WindowOpener {
     pub fn new() -> WindowOpener {
