@@ -7,12 +7,12 @@ use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, EventLoop};
 use winit::window::{Window, WindowId};
 use crate::common::application_runner::ApplicationRunner;
-use super::render::{RenderGpu};
+use super::render::{Gpu};
 
 #[derive(Default)]
 pub struct App {
     window: Option<Arc<Window>>,
-    gpu: Option<RenderGpu>,
+    gpu: Option<Gpu>,
     start: Option<Instant>,
 }
 
@@ -33,7 +33,7 @@ impl ApplicationHandler for App {
                     .with_inner_size(LogicalSize::new(1280.0, 720.0))
             ).unwrap()
         );
-        self.gpu = Some(RenderGpu::new(window.clone()));
+        self.gpu = Some(Gpu::new(window.clone()));
         self.start = Some(Instant::now());
         self.window = Some(window);
     }

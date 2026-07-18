@@ -11,4 +11,5 @@ bytemuck = { version = "1", features = ["derive"] }
 glam     = "0.29"
 tobj     = "4"        # T7부터
 windows  = "0.58"     # T0만
-ash      = "0.38"     # T10만
+ash      = "0.38"
+t4 = "0.1.7"     # T10만

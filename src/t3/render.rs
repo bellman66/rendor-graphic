@@ -34,7 +34,7 @@ const VERTICES: &[Vertex] = &[
 // 오각형 = 삼각형 3개, 정점은 5개 재사용
 const INDICES: &[u16] = &[0, 1, 2, 0, 2, 3, 0, 3, 4];
 
-pub struct RenderGpu {
+pub struct Gpu {
     surface: Surface<'static>,
     device: Device,
     queue: Queue,
@@ -45,7 +45,7 @@ pub struct RenderGpu {
     index_count: u32,
 }
 
-impl RenderGpu {
+impl Gpu {
     pub fn new(window: Arc<Window>) -> Self {
         // 1. OS 창과 GPU 간의 연결
         // wgpu - 진입점 ( 그래픽 드라이버 서칭 )

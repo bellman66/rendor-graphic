@@ -2,7 +2,7 @@ use std::sync::Arc;
 use wgpu::{Device, Instance, Queue, Surface, SurfaceConfiguration, RenderPipeline};
 use winit::window::Window;
 
-pub struct RenderGpu {
+pub struct Gpu {
     surface: Surface<'static>,
     device: Device,
     queue: Queue,
@@ -10,7 +10,7 @@ pub struct RenderGpu {
     pipeline: RenderPipeline,
 }
 
-impl RenderGpu {
+impl Gpu {
     pub fn new(window: Arc<Window>) -> Self {
         // 1. OS 창과 GPU 간의 연결
         // wgpu - 진입점 ( 그래픽 드라이버 서칭 )
